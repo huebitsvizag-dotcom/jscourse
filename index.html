@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Fundamentals — 2nd Year Engineering</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#1F7A70;
+    --teal-dark:#145951;
+    --teal-light:#E6F5F3;
+    --coral:#FF6F59;
+    --coral-dark:#E5573F;
+    --ink:#1B2B2A;
+    --paper:#FBFDFC;
+    --line:#D8E8E5;
+    --mono:'Fira Code', Consolas, monospace;
+  }
+  *{box-sizing:border-box;}
+  html{font-size:19px;} /* base bump for projector visibility */
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Inter', sans-serif; line-height:1.6; font-size:1.15rem;
+  }
+  h1,h2,h3{font-family:'Poppins',sans-serif; margin:0;}
+  a{color:var(--teal-dark);}
+  code, pre, textarea, .out{font-family:var(--mono);}
+
+  /* Layout */
+  #shell{display:flex; min-height:100vh;}
+  nav#toc{
+    width:300px; flex-shrink:0; background:var(--teal-dark); color:#fff;
+    padding:28px 18px; position:sticky; top:0; height:100vh; overflow-y:auto;
+  }
+  nav#toc h1{font-size:1.5rem; color:#fff; margin-bottom:4px;}
+  nav#toc .sub{font-size:1rem; color:#BFE4DE; margin-bottom:6px;}
+  nav#toc .instr{font-size:0.92rem; color:#8FD4C8; margin-bottom:24px; font-weight:600;}
+  nav#toc a{
+    display:block; color:#D8F0EC; text-decoration:none; font-size:1.05rem;
+    padding:9px 12px; border-radius:6px; margin-bottom:3px;
+  }
+  nav#toc a:hover, nav#toc a.active{background:var(--teal); color:#fff;}
+
+  main{flex:1; padding:50px 60px 140px; max-width:1150px;}
+  header.hero{
+    border-bottom:4px solid var(--coral); padding-bottom:28px; margin-bottom:48px;
+  }
+  header.hero .eyebrow{
+    color:var(--coral-dark); font-weight:700; font-size:1.05rem; letter-spacing:.08em;
+    text-transform:uppercase;
+  }
+  header.hero h1{font-size:3.2rem; color:var(--teal-dark); margin-top:8px;}
+  header.hero p{color:#4B5F5C; max-width:820px; font-size:1.25rem;}
+  header.hero .instructor-line{
+    margin-top:14px; font-size:1.15rem; color:var(--teal-dark); font-weight:700;
+  }
+  header.hero .instructor-line span{color:var(--coral-dark);}
+
+  section.module{
+    margin-bottom:70px; padding-top:10px; border-top:2px solid var(--line);
+  }
+  section.module h2{font-size:2.1rem; color:var(--ink); margin-bottom:8px;}
+  section.module .time{color:#8B9C99; font-size:1.05rem; margin-bottom:20px;}
+  section.module p.lead{color:#374B48; margin-bottom:22px; font-size:1.2rem;}
+
+  .panel{
+    background:#fff; border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; margin-bottom:22px;
+  }
+  .panel .bar{
+    background:var(--teal-light); color:var(--teal-dark); font-size:1.05rem;
+    font-weight:700; padding:12px 18px; display:flex; justify-content:space-between;
+    align-items:center;
+  }
+  .copy-btn{
+    background:#fff; border:1px solid var(--teal); color:var(--teal-dark); font-weight:600;
+    font-size:0.85rem; padding:5px 12px; border-radius:6px; cursor:pointer; flex-shrink:0;
+  }
+  .copy-btn:hover{background:var(--teal); color:#fff;}
+  .panel pre{
+    margin:0; padding:22px; font-size:1.15rem; overflow-x:auto; background:#0E1F1D;
+    color:#DCEFEB; line-height:1.7;
+  }
+  .panel pre .kw{color:#7FD8C9;}
+  .demo{padding:20px 20px; border-top:1px dashed var(--line); background:#fff;}
+  button.run{
+    background:var(--coral); color:#fff; border:none; padding:12px 24px;
+    border-radius:8px; font-weight:700; font-size:1.1rem; cursor:pointer;
+  }
+  button.run:hover{background:var(--coral-dark);}
+  button.mini{
+    background:var(--teal); color:#fff; border:none; padding:10px 18px;
+    border-radius:8px; font-size:1.02rem; cursor:pointer; margin-right:8px; margin-bottom:6px;
+  }
+  .out{
+    margin-top:14px; background:#0E1F1D; color:#7FD8C9; padding:16px 18px;
+    border-radius:8px; font-size:1.12rem; min-height:26px; white-space:pre-wrap; line-height:1.6;
+  }
+  input, select{
+    font-family:'Inter',sans-serif; padding:10px 14px; border:1px solid var(--line);
+    border-radius:8px; font-size:1.1rem; margin:5px 6px 5px 0;
+  }
+  table.cmp{border-collapse:collapse; width:100%; margin-bottom:22px; font-size:1.1rem;}
+  table.cmp th, table.cmp td{
+    border:1px solid var(--line); padding:12px 16px; font-size:1.1rem; text-align:left;
+  }
+  table.cmp th{background:var(--teal-light); color:var(--teal-dark);}
+  .note{
+    border-left:5px solid var(--coral); background:#FFF3F0; padding:14px 18px;
+    font-size:1.1rem; border-radius:0 8px 8px 0; margin-bottom:20px;
+  }
+  .fun{
+    border-left:5px solid var(--teal); background:var(--teal-light); padding:14px 18px;
+    font-size:1.1rem; border-radius:0 8px 8px 0; margin-bottom:20px;
+  }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  #dom-target{padding:16px; border:2px dashed var(--teal); border-radius:10px; margin-top:14px;}
+  .todo-item{display:flex; justify-content:space-between; align-items:center; background:var(--teal-light); padding:10px 14px; border-radius:8px; margin-bottom:8px; font-size:1.1rem;}
+  .todo-item button{background:var(--coral); color:#fff; border:none; border-radius:6px; padding:6px 14px; cursor:pointer; font-size:1rem;}
+  footer{text-align:center; color:#8B9C99; font-size:1rem; padding:36px;}
+  footer .credit{color:var(--teal-dark); font-weight:700; font-size:1.1rem; display:block; margin-bottom:4px;}
+  @media (max-width:900px){
+    nav#toc{display:none;}
+    main{padding:28px;}
+  }
+
+  /* ===== CONCEPT CHECK QUIZZES ===== */
+  .quiz{
+    background:#FFFBF4; border:2px dashed var(--coral); border-radius:12px; padding:18px 20px; margin-bottom:22px;
+  }
+  .quiz .q-head{font-weight:800; color:var(--coral-dark); margin-bottom:12px; font-size:1.15rem;}
+  .quiz .options{display:flex; flex-direction:column; gap:8px;}
+  .quiz .opt{
+    background:#fff; border:2px solid var(--line); border-radius:8px; padding:10px 14px;
+    cursor:pointer; font-size:1.08rem; text-align:left; transition:.15s;
+  }
+  .quiz .opt:hover{border-color:var(--teal);}
+  .quiz .opt.correct{background:#E4F7EE; border-color:#2FA96B; color:#1D6B44; font-weight:700;}
+  .quiz .opt.wrong{background:#FDEAEA; border-color:#E5573F; color:#B23A28; font-weight:700;}
+  .quiz .explain{margin-top:12px; font-size:1rem; color:#4B5F5C; display:none;}
+  .quiz .explain.show{display:block;}
+
+  .why{
+    margin-top:10px; background:#F2FBF9; border:1px solid var(--teal); border-left:5px solid var(--teal);
+    border-radius:0 8px 8px 0; padding:10px 14px; font-size:1.02rem; color:#1B3E3A;
+  }
+  .why b{color:var(--teal-dark);}
+</style>
+</head>
+<body>
+
+<div id="shell">
+<nav id="toc">
+  <h1>JS Fundamentals</h1>
+  <div class="sub">2nd Year Engineering · 6–7 Hrs</div>
+  <div class="instr">Instructor: Bapuji Kanaparthi<br>Huebits Tech</div>
+  <a href="#m1">1. What is JavaScript?</a>
+  <a href="#m2">2. Running JavaScript</a>
+  <a href="#m3">3. Output Methods</a>
+  <a href="#m4">4. Variables</a>
+  <a href="#m5">5. Data Types</a>
+  <a href="#m6">6. Operators</a>
+  <a href="#m7">7. User Input</a>
+  <a href="#m8">8. Strings</a>
+  <a href="#m9">9. Math Object</a>
+  <a href="#m10">10. Conditions</a>
+  <a href="#m11">11. Loops</a>
+  <a href="#m12">12. Functions</a>
+  <a href="#m13">13. Arrays</a>
+  <a href="#m14">14. Objects</a>
+  <a href="#m15">15. DOM Basics</a>
+  <a href="#m16">16. Events</a>
+  <a href="#m17">17. Mini Projects</a>
+</nav>
+
+<main>
+
+<header class="hero">
+  <div class="eyebrow">Huebits Tech · Classroom Material</div>
+  <h1>JavaScript Fundamentals</h1>
+  <p>A hands-on, live-code course. Every example below actually runs in this page — click <strong>Run</strong> and watch the output appear. Use this as a projector demo in class, then hand it to students to explore on their own.</p>
+  <p class="instructor-line">Instructor: <span>Bapuji Kanaparthi</span> · Huebits Tech</p>
+</header>
+
+<!-- MODULE 1 -->
+<section class="module" id="m1">
+  <h2>What is JavaScript?</h2>
+  <p class="lead">HTML is the <strong>structure</strong> (skeleton), CSS is the <strong>design</strong> (skin & clothes), JavaScript is the <strong>brain</strong> (behaviour). Without JS, a page can look good but can't react to anything.</p>
+
+  <div class="fun">💡 <strong>Ask the class first:</strong> "Can Instagram work without JavaScript?" Let them argue it out — then run the demo below.</div>
+
+  <div class="panel">
+    <div class="bar"><span>Website WITHOUT JS vs WITH JS</span></div>
+    <div class="demo">
+      <p style="margin:0 0 10px;">This button has <strong>no JavaScript</strong> attached. Click it — nothing happens.</p>
+      <button class="mini" style="background:#9AA6A4;" onclick="return false;">Dead Button (no JS)</button>
+
+      <p style="margin:16px 0 10px;">This button <strong>has JavaScript</strong>. Click it.</p>
+      <button class="mini" id="aliveBtn">Alive Button (with JS)</button>
+      <div class="out" id="m1out">Waiting for click...</div>
+      <div class="why"><b>What's happening:</b> the dead button has no code attached, so the browser has nothing to run — a click is just a click. The alive button has an <code>addEventListener("click", ...)</code> attached to it in JavaScript, so the browser calls that function the moment you click. <b>Why it matters:</b> HTML/CSS never "do" anything by themselves — JS is the only layer that can react to what the user does.</div>
+    </div>
+  </div>
+
+  <div class="note">Talking point: the HTML for both buttons is almost identical. The only difference is a few lines of JS — that's the "brain" being switched on.</div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="module" id="m2">
+  <h2>Running JavaScript — 3 Ways</h2>
+  <p class="lead">Show all three. Emphasize <em>why</em> external files win in real projects: reusable across pages, cacheable by the browser, keeps HTML clean.</p>
+
+  <div class="panel">
+    <div class="bar"><span>1. Browser Console</span></div>
+    <pre><span class="kw">console</span>.log(<span style="color:#FFD79A">"Hello"</span>);</pre>
+    <div class="demo">
+      <p style="margin:0 0 8px;">Open DevTools (F12) → Console tab → type this yourself. Or click Run to simulate it here:</p>
+      <button class="run" onclick="document.getElementById('m2out1').textContent='Hello'">Run</button>
+      <div class="out" id="m2out1"></div>
+      <div class="why"><b>What's happening:</b> <code>console.log()</code> doesn't touch the webpage at all — it only prints to the browser's Developer Tools, a panel meant for programmers, not end users. <b>Why:</b> that's exactly why it's the #1 debugging tool — you can check what a value is without showing it to anyone visiting the site.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>2. Internal JS (inside HTML)</span></div>
+    <pre>&lt;script&gt;
+  <span class="kw">console</span>.log(<span style="color:#FFD79A">"Hello from internal script"</span>);
+&lt;/script&gt;</pre>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>3. External JS (separate file — the professional way)</span></div>
+    <pre><span style="color:#7FD8C9">// index.html</span>
+&lt;script src=<span style="color:#FFD79A">"index.js"</span>&gt;&lt;/script&gt;
+
+<span style="color:#7FD8C9">// index.js</span>
+<span class="kw">console</span>.log(<span style="color:#FFD79A">"Hello from external file"</span>);</pre>
+  </div>
+  <div class="note">Why external wins: reusable on many pages, browser caches it (faster repeat loads), keeps HTML readable, easier for teams to work on separately.</div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="module" id="m3">
+  <h2>Output Methods</h2>
+  <p class="lead">Four ways to show output. Students enjoy seeing <code>innerHTML</code> change the live page.</p>
+
+  <div class="panel">
+    <div class="bar"><span>console.log() — for developers</span></div>
+    <pre><span class="kw">console</span>.log(<span style="color:#FFD79A">"Hello"</span>);</pre>
+    <div class="demo"><button class="run" onclick="console.log('Hello'); document.getElementById('m3out1').textContent='Printed to real browser console — press F12!'">Run</button>
+      <div class="out" id="m3out1"></div>
+      <div class="why"><b>What's happening:</b> the text goes to the console, not the page — that's why the box above shows a message about it instead of "Hello" itself.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>alert() — popup box</span></div>
+    <pre><span class="kw">alert</span>(<span style="color:#FFD79A">"Hello"</span>);</pre>
+    <div class="demo"><button class="run" onclick="alert('Hello')">Run</button>
+      <div class="why"><b>What's happening:</b> <code>alert()</code> pauses everything and forces a native browser popup — the whole page freezes until the user clicks OK. <b>Why it's rarely used in real apps:</b> it's disruptive and can't be styled — modern sites use custom popups instead.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>document.write() — writes directly to page (old-school)</span></div>
+    <pre><span class="kw">document</span>.write(<span style="color:#FFD79A">"Hello"</span>);</pre>
+    <div class="demo">
+      <button class="run" onclick="document.getElementById('m3out3').innerHTML='Hello'">Run (simulated safely)</button>
+      <div class="out" id="m3out3"></div>
+      <div class="note" style="margin-top:10px;">Real <code>document.write()</code> after page load erases the whole page — mention this danger, then avoid using it live.</div>
+      <div class="why"><b>Why it's dangerous:</b> <code>document.write()</code> was designed to write HTML while the page is still loading. Call it afterward and it wipes the entire existing page to make room — a classic beginner mistake.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>innerHTML — changes existing HTML content</span></div>
+    <pre><span class="kw">document</span>.getElementById(<span style="color:#FFD79A">"demo"</span>).innerHTML = <span style="color:#FFD79A">"Hello"</span>;</pre>
+    <div class="demo">
+      <p id="demo" style="font-weight:600;">This text will change...</p>
+      <button class="run" onclick="document.getElementById('demo').innerHTML='Hello 👋 — changed by innerHTML!'">Run</button>
+      <div class="why"><b>What's happening:</b> <code>getElementById("demo")</code> finds the exact paragraph on the page by its id, then <code>.innerHTML = ...</code> replaces whatever was inside it. <b>Why this is powerful:</b> this is the actual mechanism every dynamic website uses to update content without reloading the page.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="module" id="m4">
+  <h2>Variables — var, let, const</h2>
+  <table class="cmp">
+    <tr><th></th><th>var</th><th>let</th><th>const</th></tr>
+    <tr><td>Type</td><td>Old</td><td>Modern</td><td>Modern</td></tr>
+    <tr><td>Reassign</td><td>✓</td><td>✓</td><td>✗</td></tr>
+    <tr><td>Redeclare</td><td>✓</td><td>✗</td><td>✗</td></tr>
+  </table>
+
+  <div class="panel">
+    <div class="bar"><span>let — can be reassigned</span></div>
+    <pre><span class="kw">let</span> age = <span style="color:#FFD79A">20</span>;
+age = <span style="color:#FFD79A">21</span>;
+<span class="kw">console</span>.log(age); <span style="color:#7FD8C9">// 21</span></pre>
+    <div class="demo"><button class="run" onclick="let age=20; age=21; document.getElementById('m4out1').textContent='age = '+age">Run</button>
+      <div class="out" id="m4out1"></div>
+      <div class="why"><b>What's happening:</b> <code>age</code> starts at 20. Because it was declared with <code>let</code>, the line <code>age = 21</code> is allowed to overwrite it — the variable now points to a new value. <b>Why:</b> <code>let</code> creates a re-assignable box; the name stays the same, but what's inside it can change.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>const — cannot be reassigned (throws an error)</span></div>
+    <pre><span class="kw">const</span> pi = <span style="color:#FFD79A">3.14</span>;
+pi = <span style="color:#FFD79A">4</span>; <span style="color:#7FD8C9">// ❌ TypeError: Assignment to constant variable.</span></pre>
+    <div class="demo">
+      <button class="run" onclick="
+        try{ Function('const pi=3.14; pi=4;')() }
+        catch(e){ document.getElementById('m4out2').textContent = 'Error: ' + e.message }
+      ">Run</button>
+      <div class="out" id="m4out2"></div>
+      <div class="why"><b>What's happening:</b> the JS engine reads <code>pi = 4</code>, checks its internal record of <code>pi</code>, sees it was declared <code>const</code>, and refuses — throwing a <code>TypeError</code> instead of running the line. <b>Why this is a feature, not a bug:</b> it stops you (or a teammate) from accidentally overwriting a value that should never change.</div>
+    </div>
+  </div>
+  <div class="note">Explain WHY: <code>const</code> creates a locked binding — good for values that should never accidentally change (like a fixed rate, a config, or PI). It prevents entire classes of bugs.</div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">Which keyword would you use for a value that should NEVER be reassigned, like <code>taxRate = 0.18</code>?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m4quiz')">var</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m4quiz')">let</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m4quiz')">const</div>
+    </div>
+    <div class="explain" id="exp-m4quiz">💡 const locks the binding — trying to reassign it throws a TypeError. Perfect for values that must stay fixed.</div>
+  </div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="module" id="m5">
+  <h2>Data Types</h2>
+  <p class="lead">Number, String, Boolean, Undefined, Null, Object, Array.</p>
+  <div class="panel">
+    <div class="bar"><span>typeof — check any value's type live</span></div>
+    <pre><span class="kw">typeof</span> 10          <span style="color:#7FD8C9">// "number"</span>
+<span class="kw">typeof</span> "Apple"     <span style="color:#7FD8C9">// "string"</span>
+<span class="kw">typeof</span> true        <span style="color:#7FD8C9">// "boolean"</span>
+<span class="kw">typeof</span> null        <span style="color:#7FD8C9">// "object"  ← the famous quirk!</span>
+<span class="kw">typeof</span> []          <span style="color:#7FD8C9">// "object"</span></pre>
+    <div class="demo">
+      <input id="m5input" placeholder="type a value e.g. 10, true, hello" style="width:220px;">
+      <button class="run" onclick="
+        let v = document.getElementById('m5input').value;
+        let parsed; let why;
+        try{
+          parsed = JSON.parse(v);
+          if(parsed===null) why = 'You typed something JavaScript reads as null — a deliberate \'empty value\'. Historically (and still today) typeof null incorrectly reports &quot;object&quot;, a 25-year-old engine bug kept for compatibility.';
+          else if(typeof parsed==='number') why = 'JSON.parse saw only digits (or a decimal point), so it converted your text into an actual number.';
+          else if(typeof parsed==='boolean') why = 'You typed exactly &quot;true&quot; or &quot;false&quot;, which JS recognises as the boolean literals.';
+          else if(Array.isArray(parsed)) why = 'Square brackets [ ] were parsed into a real array — and arrays report typeof &quot;object&quot; too.';
+          else if(typeof parsed==='object') why = 'Curly braces { } were parsed into a real object.';
+          else why = 'Parsed successfully as ' + typeof parsed + '.';
+        } catch(e){
+          parsed = v;
+          why = 'JSON.parse could not understand your text as a number/boolean/null/object, so it fell back to treating it as plain text — hence &quot;string&quot;.';
+        }
+        document.getElementById('m5out').textContent = 'You typed: ' + v + '\\ntypeof → ' + typeof parsed;
+        document.getElementById('m5why').textContent = why;
+      ">Check typeof</button>
+      <div class="out" id="m5out"></div>
+      <div class="why" id="m5why"><b>Why:</b> type in a value above and click Check to see the live reasoning here.</div>
+    </div>
+  </div>
+  <div class="fun">🤯 <strong>Fun fact:</strong> <code>typeof null</code> returns <code>"object"</code>. It's a 25-year-old bug in JavaScript that's now permanent because fixing it would break the entire web. Students love this one.</div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">What does <code>typeof "25"</code> return?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m5quiz')">"number"</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m5quiz')">"string"</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m5quiz')">"boolean"</div>
+    </div>
+    <div class="explain" id="exp-m5quiz">💡 Even though "25" looks numeric, it is wrapped in quotes — so JavaScript treats it as text, and typeof returns "string".</div>
+  </div>
+</section>
+
+<!-- MODULE 6 -->
+<section class="module" id="m6">
+  <h2>Operators</h2>
+  <div class="grid2">
+    <div class="panel">
+      <div class="bar"><span>Arithmetic</span></div>
+      <pre>+  -  *  /  %  **</pre>
+    </div>
+    <div class="panel">
+      <div class="bar"><span>Logical</span></div>
+      <pre>&amp;&amp;   ||   !</pre>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Comparison: == vs === (the most important one)</span></div>
+    <pre>5 == "5"    <span style="color:#7FD8C9">// true  → converts type first, then compares</span>
+5 === "5"   <span style="color:#7FD8C9">// false → checks type AND value, no conversion</span></pre>
+    <div class="demo">
+      <button class="run" onclick="document.getElementById('m6out').textContent = '5 == &quot;5&quot;  → ' + (5=='5') + '\n5 === &quot;5&quot; → ' + (5==='5')">Run Comparison</button>
+      <div class="out" id="m6out"></div>
+      <div class="why"><b>What's happening:</b> <code>==</code> first converts one side so both sides match in type (the string <code>"5"</code> becomes the number <code>5</code>), then compares — so they're equal. <code>===</code> refuses to convert anything: a number and a string are different types by definition, so it's automatically false, regardless of the value. <b>Why:</b> this is why <code>===</code> is safer — it never silently "guesses" what you meant.</div>
+    </div>
+  </div>
+  <div class="note">Rule of thumb for students: <strong>always use <code>===</code></strong> unless you have a specific reason not to. It avoids silent bugs from JavaScript's automatic type conversion.</div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">What does <code>0 === "0"</code> evaluate to?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m6quiz')">true</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m6quiz')">false</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m6quiz')">undefined</div>
+    </div>
+    <div class="explain" id="exp-m6quiz">💡 === checks type AND value with no conversion. 0 is a number, "0" is a string — different types, so it's false.</div>
+  </div>
+</section>
+
+<!-- MODULE 7 -->
+<section class="module" id="m7">
+  <h2>User Input — Mini Project: Welcome Card</h2>
+  <p class="lead"><code>prompt()</code> and <code>confirm()</code> use real browser popups. Below is a safe, in-page version of the same idea so it works smoothly during a live class demo.</p>
+  <div class="panel">
+    <div class="bar"><span>Real popups</span></div>
+    <pre><span class="kw">let</span> name = <span class="kw">prompt</span>(<span style="color:#FFD79A">"Enter your name"</span>);
+<span class="kw">let</span> ok   = <span class="kw">confirm</span>(<span style="color:#FFD79A">"Are you sure?"</span>);</pre>
+    <div class="demo">
+      <button class="run" onclick="let n=prompt('Enter your name'); if(n) alert('Welcome '+n)">Try real prompt()</button>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Mini Project — Name / Age / College Welcome Card</span></div>
+    <div class="demo">
+      <input id="p-name" placeholder="Name"><input id="p-age" placeholder="Age" type="number"><input id="p-college" placeholder="College">
+      <br><button class="run" onclick="
+        let n=document.getElementById('p-name').value||'Student';
+        let a=document.getElementById('p-age').value||'--';
+        let c=document.getElementById('p-college').value||'--';
+        document.getElementById('m7out').textContent = 'Welcome '+n+'\nAge : '+a+'\nCollege : '+c;
+      ">Generate Welcome Card</button>
+      <div class="out" id="m7out"></div>
+      <div class="why"><b>What's happening:</b> each <code>document.getElementById(...).value</code> reads whatever the user typed into that specific input box, right at the moment the button is clicked. The <code>||'Student'</code> part is a fallback — if the box was left empty, it uses "Student" instead of showing blank. <b>Why:</b> this is the standard way JS reads form data before doing anything with it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8 -->
+<section class="module" id="m8">
+  <h2>Strings</h2>
+  <div class="panel">
+    <div class="bar"><span>Core string methods</span></div>
+    <pre><span class="kw">let</span> name = <span style="color:#FFD79A">"appleton"</span>;
+name.toUpperCase();  <span style="color:#7FD8C9">// "APPLETON"</span>
+name.toLowerCase();  <span style="color:#7FD8C9">// "appleton"</span>
+name.trim();         <span style="color:#7FD8C9">// removes extra spaces</span>
+name.includes(<span style="color:#FFD79A">"app"</span>);  <span style="color:#7FD8C9">// true</span>
+name.replace(<span style="color:#FFD79A">"a"</span>,<span style="color:#FFD79A">"A"</span>);  <span style="color:#7FD8C9">// "Appleton"</span></pre>
+    <div class="demo">
+      <input id="m8input" value="  appleton  " style="width:220px;">
+      <br>
+      <button class="mini" onclick="document.getElementById('m8out').textContent = document.getElementById('m8input').value.toUpperCase(); document.getElementById('m8why').textContent='toUpperCase() scans every letter and swaps it for its capital form. Spaces and non-letters are left untouched.'">toUpperCase()</button>
+      <button class="mini" onclick="document.getElementById('m8out').textContent = document.getElementById('m8input').value.toLowerCase(); document.getElementById('m8why').textContent='toLowerCase() does the reverse — every capital letter becomes lowercase.'">toLowerCase()</button>
+      <button class="mini" onclick="document.getElementById('m8out').textContent = '['+document.getElementById('m8input').value.trim()+']'; document.getElementById('m8why').textContent='trim() removes only the whitespace at the very start and end of the string — notice the brackets now sit right against the text, with no gap.'">trim()</button>
+      <button class="mini" onclick="document.getElementById('m8out').textContent = document.getElementById('m8input').value.includes('app'); document.getElementById('m8why').textContent='includes(&quot;app&quot;) searches the whole string and returns true/false depending on whether that exact sequence of characters appears anywhere inside it.'">includes('app')</button>
+      <div class="out" id="m8out"></div>
+      <div class="why" id="m8why"><b>Why:</b> click a method above to see exactly what it does to the text.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Activity — Does this look like a Gmail address?</span></div>
+    <div class="demo">
+      <input id="m8email" placeholder="type an email">
+      <button class="run" onclick="
+        let v = document.getElementById('m8email').value;
+        document.getElementById('m8emailout').textContent = v.includes('@') ? '✅ Contains @' : '❌ Missing @ — not a valid email format';
+      ">Check</button>
+      <div class="out" id="m8emailout"></div>
+      <div class="why"><b>What's happening:</b> this is a very simplified check — it only confirms an <code>@</code> symbol exists somewhere in the text using <code>includes()</code>. <b>Why it's simplified:</b> a real email validator needs much stricter rules (text before @, a domain, a dot, no spaces) — this demo shows the basic idea, not production-ready validation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 9 -->
+<section class="module" id="m9">
+  <h2>Math Object — Dice Roller</h2>
+  <pre style="background:#0E1F1D;color:#DCEFEB;padding:16px;border-radius:8px;"><span class="kw">Math</span>.random()          <span style="color:#7FD8C9">// 0 to 0.999...</span>
+<span class="kw">Math</span>.floor(x)          <span style="color:#7FD8C9">// round down</span>
+<span class="kw">Math</span>.ceil(x)           <span style="color:#7FD8C9">// round up</span>
+<span class="kw">Math</span>.round(x)          <span style="color:#7FD8C9">// nearest</span>
+<span class="kw">Math</span>.max(a,b) / <span class="kw">Math</span>.min(a,b)</pre>
+  <div class="panel">
+    <div class="bar"><span>🎲 Fun Project — Dice Roller</span></div>
+    <pre><span class="kw">Math</span>.floor(<span class="kw">Math</span>.random() * 6) + 1;</pre>
+    <div class="demo" style="text-align:center;">
+      <div id="dice" style="font-size:4rem;">🎲</div>
+      <button class="run" onclick="
+        let roll = Math.floor(Math.random()*6)+1;
+        const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+        document.getElementById('dice').textContent = faces[roll-1];
+        document.getElementById('m9out').textContent = 'You rolled a '+roll;
+      ">Roll Dice</button>
+      <div class="out" id="m9out"></div>
+      <div class="why" style="text-align:left;"><b>What's happening, step by step:</b> <code>Math.random()</code> gives a decimal between 0 and 0.999... → multiplying by 6 spreads it across 0 to 5.999... → <code>Math.floor()</code> chops off the decimal, leaving a whole number from 0 to 5 → adding 1 shifts the range to 1–6. <b>Why each step exists:</b> without <code>Math.floor()</code> you'd get messy decimals like 3.847, and without <code>+1</code> the dice could show 0, which doesn't exist on a real die.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 10 -->
+<section class="module" id="m10">
+  <h2>Conditions — if / else / else if</h2>
+  <div class="panel">
+    <div class="bar"><span>Mini Project — Voting Eligibility</span></div>
+    <pre><span class="kw">if</span> (age &gt;= 18) {
+  <span class="kw">console</span>.log(<span style="color:#FFD79A">"Eligible to vote"</span>);
+} <span class="kw">else</span> {
+  <span class="kw">console</span>.log(<span style="color:#FFD79A">"Not eligible yet"</span>);
+}</pre>
+    <div class="demo">
+      <input id="voteAge" type="number" placeholder="Enter age" style="width:120px;">
+      <button class="run" onclick="
+        let a=Number(document.getElementById('voteAge').value);
+        document.getElementById('voteOut').textContent = a>=18 ? '✅ Eligible to vote' : '❌ Not eligible yet';
+        document.getElementById('voteWhy').textContent = 'age = '+a+'. The condition checked was: is '+a+' >= 18? That evaluated to '+(a>=18)+', so JS ran the '+(a>=18?'if':'else')+' branch.';
+      ">Check</button>
+      <div class="out" id="voteOut"></div>
+      <div class="why" id="voteWhy"><b>Why:</b> enter an age and click Check to see which branch ran and why.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Mini Project — Grade Calculator</span></div>
+    <pre><span class="kw">if</span> (marks &gt;= 90) grade = <span style="color:#FFD79A">"A"</span>;
+<span class="kw">else if</span> (marks &gt;= 75) grade = <span style="color:#FFD79A">"B"</span>;
+<span class="kw">else if</span> (marks &gt;= 60) grade = <span style="color:#FFD79A">"C"</span>;
+<span class="kw">else</span> grade = <span style="color:#FFD79A">"F"</span>;</pre>
+    <div class="demo">
+      <input id="marks" type="number" placeholder="Marks (0-100)" style="width:140px;">
+      <button class="run" onclick="
+        let m=Number(document.getElementById('marks').value);
+        let g = m>=90?'A':m>=75?'B':m>=60?'C':'F';
+        document.getElementById('gradeOut').textContent = 'Grade: '+g;
+        let trail = m>=90 ? 'marks >= 90 was true immediately, so grade = A and the rest was skipped.'
+                  : m>=75 ? 'marks >= 90 was false, so JS checked the next condition: marks >= 75 was true, so grade = B.'
+                  : m>=60 ? 'marks >= 90 and marks >= 75 were both false, but marks >= 60 was true, so grade = C.'
+                  : 'every condition failed (marks < 60), so it fell through to the final else: grade = F.';
+        document.getElementById('gradeWhy').textContent = 'JS checks conditions top to bottom and stops at the first true one. '+trail;
+      ">Get Grade</button>
+      <div class="out" id="gradeOut"></div>
+      <div class="why" id="gradeWhy"><b>Why:</b> enter marks and click Get Grade to see exactly which condition matched.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Extra practice ideas (assign as homework)</span></div>
+    <div class="demo">Odd/Even checker · Largest of three numbers · BMI Category classifier (using the BMI formula from Module 17)</div>
+  </div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">A student scores 82 marks. Using the grade rules from this module (90+=A, 75+=B, 60+=C, else F), what grade do they get?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m10quiz')">A</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m10quiz')">B</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m10quiz')">F</div>
+    </div>
+    <div class="explain" id="exp-m10quiz">💡 82 is below 90 but at least 75, so the else-if chain lands on the 75+ branch → grade B.</div>
+  </div>
+</section>
+
+<!-- MODULE 11 -->
+<section class="module" id="m11">
+  <h2>Loops — for, while, do-while</h2>
+  <div class="panel">
+    <div class="bar"><span>for loop — print 1 to 10</span></div>
+    <pre><span class="kw">for</span> (<span class="kw">let</span> i=1; i&lt;=10; i++) {
+  <span class="kw">console</span>.log(i);
+}</pre>
+    <div class="demo">
+      <button class="run" onclick="
+        let out=[]; for(let i=1;i<=10;i++) out.push(i);
+        document.getElementById('m11out1').textContent = out.join(', ');
+      ">Run</button>
+      <div class="out" id="m11out1"></div>
+      <div class="why"><b>What's happening:</b> <code>i</code> starts at 1. Before each lap, JS checks <code>i&lt;=10</code> — if true, it runs the body (adds i to the list), then does <code>i++</code> (adds 1 to i), and checks again. The loop stops the instant the check fails, right after i becomes 11. <b>Why 10 numbers appear:</b> the loop runs once for every value of i from 1 through 10, inclusive.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Even / Odd numbers up to N</span></div>
+    <div class="demo">
+      <input id="evenN" type="number" value="20" style="width:100px;">
+      <button class="mini" onclick="
+        let n=Number(document.getElementById('evenN').value); let out=[];
+        for(let i=1;i<=n;i++) if(i%2===0) out.push(i);
+        document.getElementById('m11out2').textContent='Even: '+out.join(', ');
+        document.getElementById('m11why2').textContent='The loop visits every number from 1 to '+n+'. The if-check i%2===0 asks: does i divide evenly by 2 with nothing left over? Only those numbers get added to the list — that\'s what % (modulo) is for.';
+      ">Even</button>
+      <button class="mini" onclick="
+        let n=Number(document.getElementById('evenN').value); let out=[];
+        for(let i=1;i<=n;i++) if(i%2!==0) out.push(i);
+        document.getElementById('m11out2').textContent='Odd: '+out.join(', ');
+        document.getElementById('m11why2').textContent='Same loop, opposite check: i%2!==0 means &quot;there IS a remainder after dividing by 2&quot; — true only for odd numbers.';
+      ">Odd</button>
+      <div class="out" id="m11out2"></div>
+      <div class="why" id="m11why2"><b>Why:</b> click Even or Odd to see how the % operator filters numbers.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Multiplication Table</span></div>
+    <div class="demo">
+      <input id="tableN" type="number" value="7" style="width:100px;">
+      <button class="run" onclick="
+        let n=Number(document.getElementById('tableN').value); let out=[];
+        for(let i=1;i<=10;i++) out.push(n+' x '+i+' = '+(n*i));
+        document.getElementById('m11out3').textContent = out.join('\n');
+      ">Generate Table</button>
+      <div class="out" id="m11out3"></div>
+      <div class="why"><b>What's happening:</b> i counts 1 to 10, and on each lap the loop computes <code>n × i</code> and adds one line to the list. <b>Why a loop instead of typing 10 lines by hand:</b> the exact same 3 lines of code work for a table of 7, 50, or 999 — only the input changes.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Factorial (using while)</span></div>
+    <pre><span class="kw">let</span> fact = 1, n = 5;
+<span class="kw">while</span> (n &gt; 1) { fact *= n; n--; }</pre>
+    <div class="demo">
+      <input id="factN" type="number" value="5" style="width:100px;">
+      <button class="run" onclick="
+        let n=Number(document.getElementById('factN').value); let fact=1; let i=n; let steps=[];
+        while(i>1){ steps.push(fact+' × '+i+' = '+(fact*i)); fact*=i; i--; }
+        document.getElementById('m11out4').textContent = n+'! = '+fact;
+        document.getElementById('m11why4').textContent = 'fact starts at 1. Each lap the while-check asks &quot;is n still > 1?&quot; — if yes, it multiplies fact by n, then decreases n by 1. Trace: '+(steps.join(' → ')||'(n was already 1 or less, so the loop body never ran)');
+      ">Calculate</button>
+      <div class="out" id="m11out4"></div>
+      <div class="why" id="m11why4"><b>Why:</b> enter a number and click Calculate to see the multiplication trail.</div>
+    </div>
+  </div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">How many times does <code>for (let i=1; i&lt;=5; i++)</code> run its body?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m11quiz')">4 times</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m11quiz')">5 times</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m11quiz')">6 times</div>
+    </div>
+    <div class="explain" id="exp-m11quiz">💡 It starts at i=1 and keeps going while i&lt;=5, so it runs for i = 1,2,3,4,5 — that's 5 times.</div>
+  </div>
+</section>
+
+<!-- MODULE 12 -->
+<section class="module" id="m12">
+  <h2>Functions — Normal → Arrow</h2>
+  <div class="panel">
+    <div class="bar"><span>Normal function with parameter</span></div>
+    <pre><span class="kw">function</span> greet(name) {
+  <span class="kw">return</span> <span style="color:#FFD79A">"Hello, "</span> + name;
+}</pre>
+    <div class="demo">
+      <input id="greetName" placeholder="name" style="width:140px;">
+      <button class="run" onclick="
+        function greet(name){ return 'Hello, '+name; }
+        document.getElementById('m12out1').textContent = greet(document.getElementById('greetName').value || 'Student');
+      ">Run</button>
+      <div class="out" id="m12out1"></div>
+      <div class="why"><b>What's happening:</b> <code>greet(name)</code> is defined once, then called with whatever you typed as the <code>name</code> parameter. Inside the function, that value replaces <code>name</code> wherever it's used, and <code>return</code> sends the finished string back out to be displayed. <b>Why functions matter:</b> the greeting logic is written once but can be reused for any name, any number of times.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>Function → Arrow Function (the transformation)</span></div>
+    <pre><span style="color:#7FD8C9">// Normal function</span>
+<span class="kw">function</span> add(a, b) {
+  <span class="kw">return</span> a + b;
+}
+
+<span style="color:#7FD8C9">// Arrow function — same thing, shorter</span>
+<span class="kw">const</span> add = (a, b) =&gt; a + b;</pre>
+    <div class="demo">
+      <input id="addA" type="number" value="4" style="width:80px;"> +
+      <input id="addB" type="number" value="7" style="width:80px;">
+      <button class="run" onclick="
+        const add=(a,b)=>a+b;
+        document.getElementById('m12out2').textContent = add(Number(addA.value), Number(addB.value));
+      ">Run add(a,b)</button>
+      <div class="out" id="m12out2"></div>
+      <div class="why"><b>What's happening:</b> <code>(a,b) => a+b</code> is exactly the same behaviour as the normal function above, just written in shorthand — no <code>function</code> keyword, no curly braces, and the result after <code>=></code> is automatically returned. <b>Why both exist:</b> normal functions are clearer for beginners; arrow functions are shorter and are the standard style in modern JS and React.</div>
+    </div>
+  </div>
+  <div class="fun">📌 Tell students: arrow functions are everywhere in React (which many will use next semester). Getting comfortable with the syntax now pays off later.</div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">Which of these is the correct arrow function version of <code>function add(a,b){ return a+b; }</code>?</div>
+    <div class="options">
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m12quiz')">const add = (a,b) => a+b;</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m12quiz')">const add = (a,b) -> a+b;</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m12quiz')">const add => (a,b) { a+b }</div>
+    </div>
+    <div class="explain" id="exp-m12quiz">💡 Arrow functions use => between the parameter list and the body. const add = (a,b) => a+b; is the correct shorthand.</div>
+  </div>
+</section>
+
+<!-- MODULE 13 -->
+<section class="module" id="m13">
+  <h2>Arrays — Shopping Cart Mini Task</h2>
+  <pre style="background:#0E1F1D;color:#DCEFEB;padding:16px;border-radius:8px;"><span class="kw">let</span> fruits = [<span style="color:#FFD79A">"Apple"</span>, <span style="color:#FFD79A">"Mango"</span>, <span style="color:#FFD79A">"Banana"</span>];
+fruits.push(<span style="color:#FFD79A">"Grapes"</span>);   <span style="color:#7FD8C9">// add to end</span>
+fruits.pop();               <span style="color:#7FD8C9">// remove from end</span>
+fruits.length;               <span style="color:#7FD8C9">// count items</span>
+fruits.includes(<span style="color:#FFD79A">"Mango"</span>); <span style="color:#7FD8C9">// true/false</span>
+fruits.indexOf(<span style="color:#FFD79A">"Mango"</span>);  <span style="color:#7FD8C9">// position number</span></pre>
+  <div class="panel">
+    <div class="bar"><span>Mini Task — Shopping Cart</span></div>
+    <div class="demo">
+      <input id="cartItem" placeholder="item name">
+      <button class="mini" onclick="
+        cart.push(cartItem.value); cartItem.value='';
+        renderCart();
+      ">Add (push)</button>
+      <button class="mini" onclick="cart.pop(); renderCart();">Remove Last (pop)</button>
+      <div class="out" id="cartOut">Cart: (empty) — length: 0</div>
+      <div class="why" id="cartWhy"><b>What's happening:</b> <code>push()</code> adds a new item to the <em>end</em> of the array and grows its length by 1. <code>pop()</code> removes whatever is at the end and shrinks the length by 1. <b>Why order matters:</b> arrays keep items in the exact sequence you added them — that's why the last item you added is always the first one removed by pop().</div>
+      <script>
+        var cart = [];
+        function renderCart(){
+          document.getElementById('cartOut').textContent =
+            'Cart: [' + cart.join(', ') + ']  —  length: ' + cart.length;
+        }
+      </script>
+    </div>
+  </div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">If <code>let cart = ["Pen"]; cart.push("Book");</code> what is <code>cart.length</code> now?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m13quiz')">1</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m13quiz')">2</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m13quiz')">0</div>
+    </div>
+    <div class="explain" id="exp-m13quiz">💡 push() adds an item to the end of the array. Starting with 1 item and pushing 1 more gives a length of 2.</div>
+  </div>
+</section>
+
+<!-- MODULE 14 -->
+<section class="module" id="m14">
+  <h2>Objects — Real-World Entities</h2>
+  <pre style="background:#0E1F1D;color:#DCEFEB;padding:16px;border-radius:8px;"><span class="kw">let</span> student = {
+  name: <span style="color:#FFD79A">"Ram"</span>,
+  age: 20,
+  branch: <span style="color:#FFD79A">"ECE"</span>
+};
+
+student.name;  <span style="color:#7FD8C9">// "Ram"  — dot notation access</span></pre>
+  <div class="panel">
+    <div class="bar"><span>Try it — build your own student object</span></div>
+    <div class="demo">
+      <input id="objName" placeholder="Name" value="Ram">
+      <input id="objAge" type="number" placeholder="Age" value="20" style="width:80px;">
+      <input id="objBranch" placeholder="Branch" value="ECE">
+      <br>
+      <button class="run" onclick="
+        let student = { name: objName.value, age: Number(objAge.value), branch: objBranch.value };
+        document.getElementById('m14out').textContent =
+          JSON.stringify(student, null, 2) + '\n\nstudent.name → ' + student.name;
+      ">Create Object</button>
+      <div class="out" id="m14out"></div>
+      <div class="why"><b>What's happening:</b> each property is stored as a <code>key: value</code> pair inside curly braces — <code>name</code>, <code>age</code>, and <code>branch</code> are the keys. <code>student.name</code> uses dot notation to look up the value stored under the <code>name</code> key. <b>Why objects, not separate variables:</b> keeping <code>name</code>, <code>age</code>, and <code>branch</code> bundled together as one <code>student</code> means you can pass around ONE thing that represents the whole real-world entity, instead of juggling three loose variables.</div>
+    </div>
+  </div>
+  <div class="note">Key idea for students: an <em>array</em> is a list of similar things. An <em>object</em> describes ONE thing with many properties — like a real student, a real product, a real car.</div>
+  <div class="quiz">
+    <div class="q-head">🎮 Concept Check</div>
+    <div style="margin-bottom:10px; font-size:1.1rem;">For <code>let car = {brand:"Tata", year:2023};</code> how do you access the brand?</div>
+    <div class="options">
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m14quiz')">car[0]</div>
+        <div class="opt correctOpt" onclick="quizAnswer(this,true,'exp-m14quiz')">car.brand</div>
+        <div class="opt " onclick="quizAnswer(this,false,'exp-m14quiz')">car->brand</div>
+    </div>
+    <div class="explain" id="exp-m14quiz">💡 Objects use dot notation (or bracket notation with a string key) to access properties: car.brand → "Tata".</div>
+  </div>
+</section>
+
+<!-- MODULE 15 -->
+<section class="module" id="m15">
+  <h2>DOM Basics — Where Students Get Excited</h2>
+  <pre style="background:#0E1F1D;color:#DCEFEB;padding:16px;border-radius:8px;">&lt;h1 id=<span style="color:#FFD79A">"title"</span>&gt;Hello&lt;/h1&gt;
+
+<span class="kw">document</span>.getElementById(<span style="color:#FFD79A">"title"</span>).innerHTML = <span style="color:#FFD79A">"Welcome"</span>;</pre>
+  <div class="panel">
+    <div class="bar"><span>Live DOM Playground</span></div>
+    <div class="demo">
+      <div id="dom-target">
+        <h3 id="domTitle" style="margin:0;">Hello</h3>
+      </div>
+      <br>
+      <button class="mini" onclick="document.getElementById('domTitle').innerHTML='Welcome!'">Change Text</button>
+      <button class="mini" onclick="document.getElementById('domTitle').style.color='#FF6F59'">Change Text Color</button>
+      <button class="mini" onclick="document.getElementById('dom-target').style.background='#1F7A70'; document.getElementById('dom-target').style.color='#fff';">Change Background</button>
+      <button class="mini" style="background:#9AA6A4;" onclick="
+        document.getElementById('domTitle').innerHTML='Hello';
+        document.getElementById('domTitle').style.color='';
+        document.getElementById('dom-target').style.background='';
+        document.getElementById('dom-target').style.color='';
+      ">Reset</button>
+      <div class="why"><b>What's happening:</b> <code>document.getElementById("domTitle")</code> grabs the exact heading element from the live page (not a copy — the real thing), and each button then changes one property of it: its <code>innerHTML</code> (the content) or its <code>style</code> (how it looks). <b>Why this excites people:</b> this is the same mechanism behind every "like" button, dark-mode toggle, and live chat message you've ever seen — grab an element, change a property, the page updates instantly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 16 -->
+<section class="module" id="m16">
+  <h2>Events — onclick, onchange, onkeyup, mouseover</h2>
+  <div class="panel">
+    <div class="bar"><span>Button → Click → Background Changes</span></div>
+    <pre>&lt;button onclick=<span style="color:#FFD79A">"changeColor()"</span>&gt;Click me&lt;/button&gt;</pre>
+    <div class="demo">
+      <div id="eventBox" style="padding:20px; text-align:center; border-radius:8px; background:var(--teal-light); transition:.3s;">
+        <button class="run" onclick="
+          const colors=['#1F7A70','#FF6F59','#E6F5F3','#145951'];
+          eventBox.style.background = colors[Math.floor(Math.random()*colors.length)];
+        ">Click to Change Background</button>
+      </div>
+      <div class="why"><b>What's happening:</b> the <code>onclick</code> attribute tells the browser "when this exact button is clicked, run this code." The browser is silently listening for that click the whole time — nothing happens until the event actually fires. <b>Why this matters:</b> events are how JS reacts to a user in real time, instead of just running once when the page loads.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>onkeyup — live character counter</span></div>
+    <div class="demo">
+      <input id="keyupInput" placeholder="Type here..." onkeyup="document.getElementById('keyupOut').textContent = 'Characters: ' + this.value.length">
+      <div class="out" id="keyupOut">Characters: 0</div>
+      <div class="why"><b>What's happening:</b> <code>onkeyup</code> fires every single time a key is released inside that box — not just once. Each time, <code>this.value.length</code> re-counts the current text and updates the display. <b>Why "keyup" and not "keydown":</b> keyup waits until the key press is fully finished, so the character has already been added to the text before we count it.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="bar"><span>mouseover — hover effect</span></div>
+    <div class="demo">
+      <div style="display:inline-block; padding:14px 20px; background:var(--teal); color:#fff; border-radius:8px; cursor:pointer;"
+           onmouseover="this.style.background='#FF6F59'" onmouseout="this.style.background='#1F7A70'">
+        Hover over me
+      </div>
+      <div class="why"><b>What's happening:</b> <code>onmouseover</code> fires the instant the mouse cursor enters the box; <code>onmouseout</code> fires the instant it leaves. Two separate events, two separate reactions. <b>Why this matters:</b> this is exactly how buttons "light up" on real websites when you point at them — no click required.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 17 -->
+<section class="module" id="m17">
+  <h2>Mini Projects — Build Time</h2>
+  <p class="lead">Students learn most by building. All 10 projects below are fully working — use them as reference solutions or live-build them step by step in class.</p>
+
+  <div class="panel">
+    <div class="bar"><span>1. Age Calculator</span></div>
+    <div class="demo">
+      <input id="birthYear" type="number" placeholder="Birth year e.g. 2006" style="width:180px;">
+      <button class="run" onclick="
+        let by=Number(birthYear.value); let age = new Date().getFullYear() - by;
+        document.getElementById('p1out').textContent = 'Your age is approximately '+age+' years';
+      ">Calculate Age</button>
+      <div class="out" id="p1out"></div>
+      <div class="why"><b>Why:</b> today's year minus birth year approximates age — it doesn't account for whether the birthday has happened yet this year, which is why real age calculators also check the month/day.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>2. BMI Calculator</span></div>
+    <div class="demo">
+      <input id="bmiWeight" type="number" placeholder="Weight (kg)" style="width:140px;">
+      <input id="bmiHeight" type="number" placeholder="Height (cm)" style="width:140px;">
+      <button class="run" onclick="
+        let w=Number(bmiWeight.value), h=Number(bmiHeight.value)/100;
+        let bmi=(w/(h*h)).toFixed(1);
+        let cat = bmi<18.5?'Underweight':bmi<25?'Normal':bmi<30?'Overweight':'Obese';
+        document.getElementById('p2out').textContent = 'BMI: '+bmi+'  →  '+cat;
+      ">Calculate BMI</button>
+      <div class="out" id="p2out"></div>
+      <div class="why"><b>Why:</b> BMI = weight ÷ height². Height is converted from cm to metres first (÷100) because the formula expects metres — skip that step and the number comes out completely wrong.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>3. Student Grade Calculator</span></div>
+    <div class="demo">
+      <input id="p3marks" type="number" placeholder="Marks (0-100)" style="width:180px;">
+      <button class="run" onclick="
+        let m=Number(p3marks.value);
+        let g = m>=90?'A':m>=75?'B':m>=60?'C':m>=40?'D':'F';
+        document.getElementById('p3out').textContent = 'Grade: '+g;
+      ">Get Grade</button>
+      <div class="out" id="p3out"></div>
+      <div class="why"><b>Why:</b> same top-to-bottom condition checking from Module 10 — the first true condition wins and the rest are skipped.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>4. Temperature Converter (°C ↔ °F)</span></div>
+    <div class="demo">
+      <input id="tempVal" type="number" placeholder="Value" style="width:120px;">
+      <select id="tempDir">
+        <option value="ctof">Celsius → Fahrenheit</option>
+        <option value="ftoc">Fahrenheit → Celsius</option>
+      </select>
+      <button class="run" onclick="
+        let v=Number(tempVal.value), dir=tempDir.value, r;
+        if(dir==='ctof') r = (v*9/5+32).toFixed(1)+' °F';
+        else r = ((v-32)*5/9).toFixed(1)+' °C';
+        document.getElementById('p4out').textContent = r;
+      ">Convert</button>
+      <div class="out" id="p4out"></div>
+      <div class="why"><b>Why:</b> the dropdown value decides which formula runs — °F = °C×9/5+32, and its reverse to convert back. <code>toFixed(1)</code> just rounds the display to 1 decimal.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>5. Random Password Generator</span></div>
+    <div class="demo">
+      <input id="pwLen" type="number" value="10" style="width:80px;"> characters
+      <button class="run" onclick="
+        const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%';
+        let len=Number(pwLen.value), pw='';
+        for(let i=0;i<len;i++) pw += chars[Math.floor(Math.random()*chars.length)];
+        document.getElementById('p5out').textContent = pw;
+      ">Generate Password</button>
+      <div class="out" id="p5out"></div>
+      <div class="why"><b>Why:</b> the loop (from Module 11) runs once per character requested, and each lap grabs one random character from the <code>chars</code> string using <code>Math.random()</code> (Module 9) — same building blocks, new combination.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>6. Dice Roller (see also Module 9)</span></div>
+    <div class="demo" style="text-align:center;">
+      <div id="dice2" style="font-size:3rem;">🎲</div>
+      <button class="run" onclick="
+        const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+        dice2.textContent = faces[Math.floor(Math.random()*6)];
+      ">Roll</button>
+      <div class="why"><b>Why:</b> the exact same Math.random() + Math.floor() trick from Module 9, just used to pick an index (0–5) into an array of dice-face emojis instead of a plain number.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>7. Digital Clock</span></div>
+    <div class="demo" style="text-align:center;">
+      <div id="clock" style="font-size:2.2rem; font-family:var(--mono); color:var(--teal-dark);">--:--:--</div>
+      <button class="mini" onclick="startClock()">Start</button>
+      <button class="mini" style="background:#9AA6A4;" onclick="clearInterval(window._clockTimer)">Stop</button>
+      <div class="why"><b>Why:</b> <code>setInterval(tick, 1000)</code> tells the browser "run this function every 1000 milliseconds (1 second), forever." Each tick reads the current time fresh — the clock isn't "counting," it's just re-checking the real time repeatedly. Stop calls <code>clearInterval()</code>, which tells the browser to stop repeating.</div>
+      <script>
+        function startClock(){
+          function tick(){ document.getElementById('clock').textContent = new Date().toLocaleTimeString(); }
+          tick();
+          window._clockTimer = setInterval(tick, 1000);
+        }
+      </script>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>8. To-Do List (DOM manipulation)</span></div>
+    <div class="demo">
+      <input id="todoInput" placeholder="Add a task...">
+      <button class="mini" onclick="
+        let val = todoInput.value.trim();
+        if(!val) return;
+        let div = document.createElement('div');
+        div.className='todo-item';
+        div.innerHTML = '<span>'+val+'</span>';
+        let btn = document.createElement('button');
+        btn.textContent='Done';
+        btn.onclick = function(){ div.remove(); };
+        div.appendChild(btn);
+        document.getElementById('todoList').appendChild(div);
+        todoInput.value='';
+      ">Add Task</button>
+      <div id="todoList" style="margin-top:10px;"></div>
+      <div class="why"><b>What's happening:</b> unlike earlier demos that changed existing HTML, this one uses <code>document.createElement()</code> to build a brand-new element in memory, then <code>appendChild()</code> to insert it into the page for the first time. <b>Why this matters:</b> this is how apps add unlimited new items (todos, chat messages, products) without the HTML needing to list them in advance.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>9. Counter App (+ / − / Reset)</span></div>
+    <div class="demo" style="text-align:center;">
+      <div id="counterVal" style="font-size:2.5rem; font-weight:700; color:var(--teal-dark);">0</div>
+      <script>var counterN = 0;</script>
+      <button class="mini" onclick="counterN++; counterVal.textContent=counterN;">+</button>
+      <button class="mini" onclick="counterN--; counterVal.textContent=counterN;">−</button>
+      <button class="mini" style="background:#9AA6A4;" onclick="counterN=0; counterVal.textContent=counterN;">Reset</button>
+      <div class="why"><b>Why:</b> <code>counterN</code> is a variable that lives outside any single button click, so it remembers its value between clicks. Each button just nudges that shared variable and re-displays it — this "remembering between events" idea is called <em>state</em>, and it's the core concept behind every interactive app.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="bar"><span>10. Guess the Number Game</span></div>
+    <div class="demo">
+      <script>var secretNum = Math.floor(Math.random()*100)+1;</script>
+      <input id="guessInput" type="number" placeholder="Guess 1–100" style="width:160px;">
+      <button class="run" onclick="
+        let g = Number(guessInput.value);
+        let out = document.getElementById('guessOut');
+        if(g === secretNum){ out.textContent = '🎉 Correct! The number was '+secretNum+'. Refresh section to play again.'; }
+        else if(g < secretNum){ out.textContent = 'Too low — try higher.'; }
+        else { out.textContent = 'Too high — try lower.'; }
+      ">Guess</button>
+      <div class="out" id="guessOut">I'm thinking of a number between 1 and 100...</div>
+      <div class="why"><b>Why:</b> the secret number is picked once, the moment the page loads, and stored in a variable that stays hidden. Every guess just runs an if/else-if/else chain (Module 10) comparing your guess to that stored number — the "game" is really just conditions plus a bit of randomness.</div>
+    </div>
+  </div>
+</section>
+
+<footer><span class="credit">Bapuji Kanaparthi · Huebits Tech</span>Classroom Material · JavaScript Fundamentals</footer>
+</main>
+</div>
+
+<script>
+  // Concept-check quiz handler (no points — just correct/wrong + explanation)
+  function quizAnswer(btn, correct, explainId){
+    const box = btn.closest('.quiz');
+    const opts = box.querySelectorAll('.opt');
+    opts.forEach(o => o.style.pointerEvents = 'none');
+    if (correct){
+      btn.classList.add('correct');
+    } else {
+      btn.classList.add('wrong');
+      box.querySelector('.correctOpt').classList.add('correct');
+    }
+    document.getElementById(explainId).classList.add('show');
+  }
+
+  // Copy-to-clipboard button, auto-added to every panel that has a code block —
+  // so students can grab the exact code and paste it into VS Code.
+  document.querySelectorAll('.panel').forEach(panel => {
+    const pre = panel.querySelector('pre');
+    const bar = panel.querySelector('.bar');
+    if (pre && bar){
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy code';
+      btn.onclick = () => {
+        navigator.clipboard.writeText(pre.innerText).then(()=>{
+          btn.textContent = 'Copied!';
+          setTimeout(()=> btn.textContent = 'Copy code', 1500);
+        });
+      };
+      bar.appendChild(btn);
+    }
+  });
+
+  // Module 1 alive button
+  document.getElementById('aliveBtn').addEventListener('click', function(){
+    document.getElementById('m1out').textContent = '✅ Clicked! JavaScript just handled this event.';
+  });
+
+  // Active nav highlight on scroll
+  const sections = document.querySelectorAll('section.module');
+  const links = document.querySelectorAll('#toc a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+  });
+</script>
+</body>
+</html>
